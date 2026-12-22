@@ -3,12 +3,12 @@ locals {
   static_files = toset([
     for f in fileset(local.site_root, "**") : f
     if !startswith(f, "infra/") &&
-      !startswith(f, ".git/") &&
-      !startswith(f, ".github/") &&
-      !startswith(f, "Screenshot ") &&
-      !endswith(f, ".md") &&
-      !endswith(f, ".sh") &&
-      !contains(["index.html", ".gitignore", "Dockerfile", "LICENSE", "nginx.conf"], f)
+    !startswith(f, ".git/") &&
+    !startswith(f, ".github/") &&
+    !startswith(f, "Screenshot ") &&
+    !endswith(f, ".md") &&
+    !endswith(f, ".sh") &&
+    !contains(["index.html", ".gitignore", "Dockerfile", "LICENSE", "nginx.conf"], f)
   ])
 
   mime_types = {
