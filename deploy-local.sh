@@ -6,7 +6,7 @@ set -e
 # Configurații
 IMAGE_NAME="voltronet-local"
 CONTAINER_NAME="voltronet-web"
-PORT_HOST="8088"
+PORT_HOST="${PORT_HOST:-8088}"
 PORT_CONTAINER="80"
 HEALTH_URL="http://localhost:${PORT_HOST}"
 
