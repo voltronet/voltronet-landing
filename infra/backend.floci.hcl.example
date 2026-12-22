@@ -1,0 +1,5 @@
+endpoints = {
+  s3 = "http://localhost:9878"
+}
+access_key = "test"
+secret_key = "test"

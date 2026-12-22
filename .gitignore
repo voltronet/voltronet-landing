@@ -29,3 +29,14 @@ game28.dta
 
 # Log files
 warnings.log
+
+# Local Terraform backend overrides
+infra/backend.*.hcl
+!infra/backend.*.hcl.example
+
+# Terraform cache, lock/state files and local backend overrides
+**/.terraform/
+*.tfstate
+*.tfstate.*
+infra/backend.*.hcl
+!infra/backend.*.hcl.example
