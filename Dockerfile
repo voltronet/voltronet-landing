@@ -1,6 +1,6 @@
 FROM nginx:alpine-slim
 
-LABEL maintainer="VOLTRONET DevOps <contact@voltronet.ro>"
+LABEL maintainer="VOLTRONET DevOps <voltronet@gmail.com>"
 LABEL description="Enterprise Cloud Infrastructure & DevOps Landing Page"
 
 # Curăță directorul default Nginx
