@@ -30,3 +30,37 @@ resource "aws_s3_object" "index" {
   etag         = filemd5("${path.module}/../index.html")
   content_type = "text/html; charset=utf-8"
 }
+
+resource "aws_s3_bucket_policy" "landing_public_read" {
+  bucket = aws_s3_bucket.landing.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "PublicReadGetObject"
+        Effect    = "Allow"
+        Principal = "*"
+        Action    = "s3:GetObject"
+        Resource  = "${aws_s3_bucket.landing.arn}/*"
+      }
+    ]
+  })
+
+  depends_on = [aws_s3_bucket_public_access_block.landing]
+}
+
+
+resource "aws_s3_object" "assets" {
+  for_each = local.static_files
+
+  bucket = aws_s3_bucket.landing.id
+  key    = each.value
+  source = "${local.site_root}/${each.value}"
+  etag   = filemd5("${local.site_root}/${each.value}")
+  content_type = lookup(
+    local.mime_types,
+    lower(element(split(".", each.value), length(split(".", each.value)) - 1)),
+    "application/octet-stream"
+  )
+}
